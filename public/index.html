@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Operations</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <!-- Login Page -->
+  <section id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <div class="login-brand">
+        <div class="logo-mark">H</div>
+        <div>
+          <h1>Hotel Operations</h1>
+          <p class="muted">The Paddy Field Inn</p>
+        </div>
+      </div>
+      <label>Username <input type="text" id="loginUser" placeholder="admin" required /></label>
+      <label>Password <input type="password" id="loginPass" placeholder="Enter password" required /></label>
+      <button type="submit" class="btn-primary">Sign In</button>
+      <p id="loginError" class="error"></p>
+    </form>
+  </section>
+
+  <!-- App Shell -->
+  <div id="appShell" class="app-layout hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-mark">H</div>
+        <div>
+          <div id="sidebarBrandTitle" class="brand-title">The Paddy Field Inn</div>
+          <div class="brand-sub">Control Center</div>
+        </div>
+      </div>
+
+      <nav class="nav sidebar-nav">
+        <button type="button" data-tab="dashboard" class="active"><span>📊</span> Dashboard</button>
+        <button type="button" data-tab="work"><span>📝</span> Work &amp; Issues</button>
+        <div class="nav-spacer"></div>
+        <button type="button" data-tab="settings"><span>⚙️</span> Settings</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="logoutBtn" class="btn-logout">Log Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 id="pageTitle">Operations Dashboard</h2>
+        </div>
+        <div class="topbar-right row">
+          <label class="inline-field">
+            <span>Date</span>
+            <input type="date" id="dashDate" />
+          </label>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- Dashboard -->
+        <section id="tab-dashboard" class="tab-panel">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head"><h3>Operations Breakdown</h3><span class="badge">Circular</span></div>
+              <div class="chart-box"><canvas id="opsDoughnut"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Operations Status Overview</h3><span class="badge">Bar</span></div>
+              <div class="chart-box"><canvas id="opsBar"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head"><h3>Staff Performance</h3><span class="badge">Completed Tasks</span></div>
+              <div class="chart-box"><canvas id="staffBar"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Maintenance Report by Department</h3><span class="badge">All Areas</span></div>
+              <div class="chart-box"><canvas id="maintBar"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Work & Issues -->
+        <section id="tab-work" class="tab-panel hidden">
+          <div class="toolbar">
+            <div>
+              <h2>Daily Work &amp; Issue Reports</h2>
+              <p class="muted">Log tasks, track issues, sort by department/staff, and export to Excel.</p>
+            </div>
+            <button type="button" id="exportExcelBtn" class="btn-emerald">Export to Excel (.xlsx)</button>
+          </div>
+
+          <div class="grid-2">
+            <form id="taskForm" class="card">
+              <h3>Add Daily Staff Task</h3>
+              <div class="form-grid">
+                <label>Date &amp; Time <input type="datetime-local" id="taskDt" required /></label>
+                <label>Department <select id="taskDept"></select></label>
+                <label>Staff Member <select id="taskStaff"></select></label>
+                <label>Status
+                  <select id="taskStatus" class="status-pending">
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                  </select>
+                </label>
+              </div>
+              <label>Task / Maintenance Work <input type="text" id="taskTitle" required placeholder="e.g. Room turnover or AC service" /></label>
+              <button type="submit" class="btn-primary">Save Task</button>
+            </form>
+
+            <form id="issueForm" class="card">
+              <h3>Report Issue</h3>
+              <div class="form-grid">
+                <label>Date &amp; Time <input type="datetime-local" id="issueDt" required /></label>
+                <label>Department <select id="issueDept"></select></label>
+                <label>Staff Member <select id="issueStaff"></select></label>
+                <label>Maintenance Work <select id="issueMaint"></select></label>
+              </div>
+              <label>Description <input type="text" id="issueDesc" required placeholder="Describe issue or mistake" /></label>
+              <label>Status
+                <select id="issueStatus" class="status-pending">
+                  <option value="Pending">Pending</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </label>
+              <button type="submit" class="btn-primary">Save Issue</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Work Progress Graph</h3><span class="badge">Tasks vs Issues</span></div>
+            <div class="chart-box"><canvas id="workStatusChart"></canvas></div>
+          </div>
+
+          <div class="card filter-bar">
+            <label>Sort / Group By
+              <select id="sortBy">
+                <option value="date-desc">Date &amp; Time (Newest)</option>
+                <option value="department">Department Base</option>
+                <option value="staff">Staff Base</option>
+                <option value="task">Task / Maintenance Base</option>
+                <option value="pending-issues">Pending Issues First</option>
+                <option value="completed-resolved">Completed &amp; Resolved First</option>
+                <option value="repeat-issues">Same / Repeat Issues Base</option>
+              </select>
+            </label>
+            <label>Filter Dept <select id="filterDept"><option value="">All</option></select></label>
+            <label>Filter Staff <select id="filterStaff"><option value="">All</option></select></label>
+            <label>From Date <input type="date" id="fromDate" /></label>
+            <label>To Date <input type="date" id="toDate" /></label>
+          </div>
+
+          <div class="card table-wrap">
+            <h3>Tasks</h3>
+            <table id="tasksTable">
+              <thead>
+                <tr><th>Date/Time</th><th>Department</th><th>Staff</th><th>Task</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="card table-wrap">
+            <h3>Issues &amp; Maintenance Log</h3>
+            <table id="issuesTable">
+              <thead>
+                <tr><th>Date/Time</th><th>Department</th><th>Staff</th><th>Maintenance Work</th><th>Issue</th><th>Repeat</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section id="tab-settings" class="tab-panel hidden">
+          <div class="section-head">
+            <h2>Settings</h2>
+            <p class="muted">Edit or delete staff names, departments, and maintenance works inline.</p>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <h3>Staff Names</h3>
+              <div class="row">
+                <input id="newStaffName" placeholder="Staff name" />
+                <select id="newStaffDept"></select>
+                <button type="button" id="addStaffBtn" class="btn-primary">Add</button>
+              </div>
+              <ul id="staffList" class="crud-list"></ul>
+            </div>
+
+            <div class="card">
+              <h3>Departments</h3>
+              <div class="row">
+                <input id="newDeptName" placeholder="Department name" />
+                <button type="button" id="addDeptBtn" class="btn-primary">Add</button>
+              </div>
+              <ul id="deptList" class="crud-list"></ul>
+            </div>
+
+            <div class="card">
+              <h3>Maintenance Works</h3>
+              <div class="row">
+                <input id="newMaintName" placeholder="Maintenance work" />
+                <button type="button" id="addMaintBtn" class="btn-primary">Add</button>
+              </div>
+              <ul id="maintList" class="crud-list"></ul>
+            </div>
+          </div>
+
+          <form id="generalSettingsForm" class="card">
+            <h3>General Settings</h3>
+            <div class="form-grid">
+              <label>Property Name <input id="cfgPropertyName" required /></label>
+              <label>Auto-Refresh (seconds, 0 = off) <input type="number" min="0" id="cfgRefresh" /></label>
+            </div>
+            <div class="row">
+              <button type="submit" class="btn-primary">Save Settings</button>
+              <span id="settingsSavedMsg" class="muted"></span>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

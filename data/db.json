@@ -1,0 +1,272 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "passwordHash": "0aa6aa6a97fc2ccb4000f87bd9e93a2125582ff044a106c3418d95c04fbc7cae",
+      "role": "manager"
+    }
+  ],
+  "settings": {
+    "staff": [
+      {
+        "id": "st-1797776900206",
+        "name": "Nimesh Jose",
+        "department": "General"
+      },
+      {
+        "id": "st-1797780070989",
+        "name": "Aiswariya Sudheesh",
+        "department": "Accounting and Financial"
+      },
+      {
+        "id": "st-1797780141054",
+        "name": "Laya Latheesh",
+        "department": "HR"
+      },
+      {
+        "id": "st-1797780174874",
+        "name": "Anurag",
+        "department": "Housekeeping"
+      },
+      {
+        "id": "st-1797780193279",
+        "name": "Saran Krishnan",
+        "department": "Front Office"
+      },
+      {
+        "id": "st-1797780221857",
+        "name": "Bindhu Sureesh",
+        "department": "Housekeeping"
+      },
+      {
+        "id": "st-1797781049903",
+        "name": "AC Technicians",
+        "department": "Maintenance"
+      },
+      {
+        "id": "st-1797781078612",
+        "name": "Electrical and Plumbing",
+        "department": "Maintenance"
+      }
+    ],
+    "departments": [
+      {
+        "id": "dp-1",
+        "name": "Front Office"
+      },
+      {
+        "id": "dp-2",
+        "name": "Housekeeping"
+      },
+      {
+        "id": "dp-3",
+        "name": "Maintenance"
+      },
+      {
+        "id": "dp-5",
+        "name": "Outdoor & Grounds"
+      },
+      {
+        "id": "de-1797776896823",
+        "name": "General"
+      },
+      {
+        "id": "de-1797777113508",
+        "name": "ROOMS"
+      },
+      {
+        "id": "de-1797780099758",
+        "name": "Accounting and Financial"
+      },
+      {
+        "id": "de-1797780129790",
+        "name": "HR"
+      },
+      {
+        "id": "de-1797780536388",
+        "name": "Gardening"
+      },
+      {
+        "id": "de-1797780658306",
+        "name": "River Stone area"
+      },
+      {
+        "id": "de-1797780839525",
+        "name": "Laundry"
+      },
+      {
+        "id": "de-1797780850205",
+        "name": "Store"
+      },
+      {
+        "id": "de-1797781703265",
+        "name": "Reception"
+      },
+      {
+        "id": "de-1797781769261",
+        "name": "OTA"
+      },
+      {
+        "id": "de-1797782034911",
+        "name": "Swimming Pool"
+      }
+    ],
+    "maintenanceWorks": [
+      {
+        "id": "mw-1",
+        "name": "AC Servicing & Filter Clean"
+      },
+      {
+        "id": "mw-3",
+        "name": "Electrical & Switchboard Check"
+      },
+      {
+        "id": "ma-1797781667151",
+        "name": "Technical Issues"
+      },
+      {
+        "id": "ma-1797781675617",
+        "name": "CCTV"
+      },
+      {
+        "id": "ma-1797781697326",
+        "name": "Internet and networks"
+      },
+      {
+        "id": "ma-1797781725118",
+        "name": "Out side Works"
+      }
+    ],
+    "general": {
+      "propertyName": "The Paddy Field Inn",
+      "autoRefreshSeconds": 0
+    }
+  },
+  "tasks": [
+    {
+      "id": "t-1797782091592",
+      "datetime": "2026-12-20T15:39",
+      "department": "Swimming Pool",
+      "staff": "Nimesh Jose",
+      "title": "Swimming Pool inspected and told to add the chlorine",
+      "status": "Completed"
+    },
+    {
+      "id": "t-1797781987245",
+      "datetime": "2026-12-20T15:39",
+      "department": "Front Office",
+      "staff": "Nimesh Jose",
+      "title": "Tomorrow Breakfasts disscused with team",
+      "status": "Completed"
+    },
+    {
+      "id": "t-1797781871097",
+      "datetime": "2026-12-20T15:39",
+      "department": "Front Office",
+      "staff": "Nimesh Jose",
+      "title": "All attachments and bills cross checked",
+      "status": "Completed"
+    },
+    {
+      "id": "t-1797781806016",
+      "datetime": "2026-12-20T15:39",
+      "department": "Front Office",
+      "staff": "Nimesh Jose",
+      "title": "Djubo and OTA inspected",
+      "status": "Completed"
+    },
+    {
+      "id": "t-1797780934811",
+      "datetime": "2026-12-20T15:20",
+      "department": "Laundry",
+      "staff": "Bindhu Sureesh",
+      "title": "Bed Sheets-3,Pillow cover 6, Duvet cover -2,",
+      "status": "Completed"
+    },
+    {
+      "id": "t-1797780769645",
+      "datetime": "2026-12-20T15:20",
+      "department": "River Stone area",
+      "staff": "Anurag",
+      "title": "River Stone Way cleaning",
+      "status": "Completed"
+    },
+    {
+      "id": "t-1797780764354",
+      "datetime": "2026-12-20T15:20",
+      "department": "River Stone area",
+      "staff": "Bindhu Sureesh",
+      "title": "River Stone Way cleaning",
+      "status": "Completed"
+    },
+    {
+      "id": "t-1797780617778",
+      "datetime": "2026-12-20T15:20",
+      "department": "Gardening",
+      "staff": "Nimesh Jose",
+      "title": "Replace the plants in River sotne area ,swimming pool Area etc",
+      "status": "Completed"
+    },
+    {
+      "id": "t-1797780611249",
+      "datetime": "2026-12-20T15:20",
+      "department": "Gardening",
+      "staff": "Anurag",
+      "title": "Replace the plants in River sotne area ,swimming pool Area etc",
+      "status": "Completed"
+    },
+    {
+      "id": "t-1797780429356",
+      "datetime": "2026-12-20T15:20",
+      "department": "Housekeeping",
+      "staff": "Saran Krishnan",
+      "title": "Room cleaning 207,205,204",
+      "status": "Completed"
+    },
+    {
+      "id": "t-1797780422324",
+      "datetime": "2026-12-20T15:20",
+      "department": "Housekeeping",
+      "staff": "Anurag",
+      "title": "Room cleaning 207,205,204",
+      "status": "Completed"
+    },
+    {
+      "id": "t-1797780384183",
+      "datetime": "2026-12-20T15:20",
+      "department": "Housekeeping",
+      "staff": "Bindhu Sureesh",
+      "title": "Room cleaning 207,205,204",
+      "status": "Completed"
+    }
+  ],
+  "issues": [
+    {
+      "id": "i-1797781406909",
+      "datetime": "2026-12-20T15:39",
+      "department": "River Stone area",
+      "staff": "Electrical and Plumbing",
+      "maintenanceWork": "Electrical & Switchboard Check",
+      "description": "Post Bulbs damaged",
+      "status": "Pending"
+    },
+    {
+      "id": "i-1797781352258",
+      "datetime": "2026-12-20T15:39",
+      "department": "ROOMS",
+      "staff": "Electrical and Plumbing",
+      "maintenanceWork": "Electrical & Switchboard Check",
+      "description": "207,206 Rooms -Balcony Bulb not working",
+      "status": "Pending"
+    },
+    {
+      "id": "i-1797781118313",
+      "datetime": "2026-12-20T15:20",
+      "department": "ROOMS",
+      "staff": "AC Technicians",
+      "maintenanceWork": "AC Servicing & Filter Clean",
+      "description": "204 AC out door unit leakage",
+      "status": "Pending"
+    }
+  ]
+}

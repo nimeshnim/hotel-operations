@@ -80,7 +80,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.post("/api/login", (req, res) => {
   const { username, password } = req.body || {};
   const validUser = process.env.ADMIN_USER || "admin";
-  const validPass = process.env.ADMIN_PASS || "hotel123";
+  const validPass = process.env.ADMIN_PASS || "paddy@@@6238";
   if (username === validUser && password === validPass) {
     req.session.authenticated = true;
     req.session.user = username;
